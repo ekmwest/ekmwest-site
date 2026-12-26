@@ -1,0 +1,65 @@
+# Builds the site with kit and publishes it to GitHub Pages.
+#
+#   Pull request to master:  build only, to check that the site builds.
+#   Push to master:          build, then deploy.
+
+name: GitHub Pages
+
+on:
+    pull_request:
+        branches: [master]
+    push:
+        branches: [master]
+
+env:
+    # Keep this the same as the version used locally (kit version).
+    KIT_VERSION: v0.1.2
+
+permissions:
+    contents: read
+
+# Run one at a time per branch or pull request, so deploys happen in order.
+concurrency:
+    group: github-pages-${{ github.ref }}
+    cancel-in-progress: false
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Get the source
+              uses: actions/checkout@v7
+
+            - name: Install kit
+              working-directory: ${{ runner.temp }}
+              run: |
+                  base_url="https://github.com/learnpoint/kit/releases/download/$KIT_VERSION"
+                  curl -fsSL --fail-early --remote-name-all "$base_url/kit_linux_amd64.tar.gz" "$base_url/checksums.txt"
+                  sha256sum --check --strict --ignore-missing checksums.txt
+                  mkdir kit-bin
+                  tar -xzf kit_linux_amd64.tar.gz -C kit-bin kit
+                  echo "$RUNNER_TEMP/kit-bin" >> "$GITHUB_PATH"
+
+            - name: Build the site
+              run: kit build
+
+            - name: Upload the built site
+              uses: actions/upload-pages-artifact@v5
+              with:
+                  path: docs
+
+    deploy:
+        needs: build
+        # Never deploy from a pull request, or from someone's fork.
+        if: github.event_name == 'push' && !github.event.repository.fork
+        runs-on: ubuntu-latest
+        permissions:
+            pages: write
+            id-token: write
+        environment:
+            name: github-pages
+            url: ${{ steps.deployment.outputs.page_url }}
+        steps:
+            - name: Deploy to GitHub Pages
+              id: deployment
+              uses: actions/deploy-pages@v5
