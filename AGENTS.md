@@ -1,22 +1,20 @@
 # AGENTS.md
 
-Source for [ekmwest.net](https://ekmwest.net), a personal essay site. It is a static site
-built with kit.
+Source for [ekmwest.net](https://ekmwest.net), a personal essay site. It's a static site
+built with [kit](https://github.com/learnpoint/kit).
 
 ## Your role
 
-You help with fixes and technical problems.
-
-The owner writes all content and handles all source control.
+You help with fixes and technical work. The owner writes content and handles all source control.
 
 - Don't write, reword or correct content in `src/posts/` or `src/drafts/` unless asked.
-  If you spot a typo, report it instead of fixing it.
+  If you spot a problem or typo, report it instead of fixing it.
 - Don't run git commands that change anything, such as `add`, `commit`, `push`,
   `checkout`, `stash` or `reset`. Read-only commands like `status`, `diff` and `log` are fine.
 
 ## Build and preview
 
-[kit](https://github.com/learnpoint/kit) generates `docs/` from `src/`. Never edit `docs/` by hand.
+kit generates `docs/` from `src/`. Never edit `docs/` by hand.
 
 - Locally, `docs/` is what `kit dev` serves. It is ignored by git.
 - Publicly, `.github/workflows/github-pages.yml` builds its own `docs/` on every push to
