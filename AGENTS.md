@@ -7,7 +7,7 @@ built with [kit](https://github.com/learnpoint/kit).
 
 You help with fixes and technical work. The owner writes content and handles all source control.
 
-- Don't write, reword or correct content in `src/posts/` or `src/drafts/` unless asked.
+- Don't write, reword or correct the site's text unless asked, wherever it is.
   If you spot a problem or typo, report it instead of fixing it.
 - Don't run git commands that change anything, such as `add`, `commit`, `push`,
   `checkout`, `stash` or `reset`. Read-only commands like `status`, `diff` and `log` are fine.
@@ -26,21 +26,15 @@ restart a server you didn't start.
 
 After changing `src/`:
 
-- Run `kit build`. It is quick, safe to run alongside `kit dev`, and prints any errors.
+- Run `kit build` to check for errors, even if `kit dev` is already running.
 - If the change affects how a page looks or behaves, check it in a browser. Use the
   running server if there is one. Otherwise start `kit dev` in the background, use the
   address it prints, and stop it when you're done.
 - For a simple text fix, `kit build` is enough.
 
-## Structure
-
-- `src/_layouts/`: page templates
-- `src/_includes/`: shared fragments, inserted with `<!-- name.html -->`
-- `src/_styles/`, `src/_scripts/`: CSS and JavaScript
-- `src/index.html`: home page, with a post list that is maintained by hand
-
 ## Code
 
-- Use plain HTML, CSS and JavaScript. Don't add dependencies or tooling without asking.
-- Indent with 4 spaces and use LF line endings.
+- `<!-- name.html -->` inserts a file from `src/_includes/`. It is not a comment.
+- The post list in `src/index.html` is maintained by hand.
+- Don't add dependencies or tooling without asking.
 - Keep changes small, and don't change existing URLs.
