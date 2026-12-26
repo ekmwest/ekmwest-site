@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Source for [ekmwest.net](https://ekmwest.net), a personal essay site. It is a static site
-built with kit and served from `docs/`.
+built with kit.
 
 ## Your role
 
@@ -17,6 +17,10 @@ The owner writes all content and handles all source control.
 ## Build and preview
 
 [kit](https://github.com/learnpoint/kit) generates `docs/` from `src/`. Never edit `docs/` by hand.
+
+- Locally, `docs/` is what `kit dev` serves. It is ignored by git.
+- Publicly, `.github/workflows/github-pages.yml` builds its own `docs/` on every push to
+  `master` and publishes it to GitHub Pages. The kit version is set in that file.
 
 The owner often has `kit dev` running while working. It serves the site, usually at
 http://localhost:4444, and rebuilds `docs/` whenever `src/` changes. Never stop or
