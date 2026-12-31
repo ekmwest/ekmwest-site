@@ -12,4 +12,4 @@ permissions:
 
 jobs:
   github-pages:
-    uses: learnpoint/kit/.github/workflows/github-pages.yml@main
+    uses: learnpoint/kit/.github/workflows/github-pages.yml@github-pages-v1
